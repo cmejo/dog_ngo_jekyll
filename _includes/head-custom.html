@@ -1,0 +1,106 @@
+<!-- Custom head elements for SEO and metadata -->
+<meta name="robots" content="index, follow">
+<meta name="author" content="{{ site.author.name }}">
+<meta name="keywords" content="{{ site.keywords }}">
+
+<!-- Open Graph meta tags -->
+<meta property="og:site_name" content="{{ site.title }}">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+
+<!-- Twitter Card meta tags -->
+<meta name="twitter:site" content="@{{ site.twitter.username }}">
+<meta name="twitter:creator" content="@{{ site.twitter.username }}">
+
+<!-- Additional meta tags for nonprofit -->
+<meta name="organization" content="{{ site.title }}">
+<meta name="contact" content="{{ site.contact.email }}">
+<meta name="coverage" content="New York City, NY, USA">
+<meta name="distribution" content="global">
+<meta name="rating" content="general">
+
+<!-- Canonical URL -->
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+
+<!-- Favicon (add when available) -->
+<!-- <link rel="icon" type="image/x-icon" href="{{ '/assets/img/favicon.ico' | relative_url }}"> -->
+<!-- <link rel="apple-touch-icon" sizes="180x180" href="{{ '/assets/img/apple-touch-icon.png' | relative_url }}"> -->
+<!-
+- Custom CSS and JavaScript for enhanced mobile and accessibility support -->
+<link rel="stylesheet" href="{{ '/assets/css/mobile-accessibility.css' | relative_url }}">
+
+<!-- Enhanced accessibility improvements -->
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="theme-color" content="#007bff">
+
+<!-- Skip navigation and accessibility enhancements -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  // Add skip navigation if not already present
+  if (!document.querySelector('.skip-link')) {
+    const skipLink = document.createElement('a');
+    skipLink.href = '#main-content';
+    skipLink.className = 'skip-link';
+    skipLink.textContent = 'Skip to main content';
+    skipLink.setAttribute('aria-label', 'Skip to main content');
+    document.body.insertBefore(skipLink, document.body.firstChild);
+  }
+  
+  // Add main content landmark if not present
+  let mainContent = document.querySelector('main') || document.querySelector('.main-content') || document.querySelector('#main-content');
+  if (!mainContent) {
+    const content = document.querySelector('.container') || document.querySelector('body > div');
+    if (content && !content.getAttribute('role')) {
+      content.setAttribute('role', 'main');
+      content.id = 'main-content';
+    }
+  }
+  
+  // Enhance form accessibility
+  const forms = document.querySelectorAll('form');
+  forms.forEach(form => {
+    // Add form role if not present
+    if (!form.getAttribute('role')) {
+      form.setAttribute('role', 'form');
+    }
+    
+    // Enhance required field indicators
+    const requiredFields = form.querySelectorAll('[required]');
+    requiredFields.forEach(field => {
+      const label = form.querySelector(`label[for="${field.id}"]`);
+      if (label && !label.querySelector('.sr-only')) {
+        const srText = document.createElement('span');
+        srText.className = 'sr-only';
+        srText.textContent = ' (required)';
+        label.appendChild(srText);
+      }
+    });
+  });
+  
+  // Enhance button accessibility
+  const buttons = document.querySelectorAll('button, .btn');
+  buttons.forEach(button => {
+    if (button.textContent.trim() === '' && !button.getAttribute('aria-label')) {
+      console.warn('Button without accessible text found:', button);
+    }
+  });
+  
+  // Add loading states to form submissions
+  const submitButtons = document.querySelectorAll('form button[type="submit"], form input[type="submit"]');
+  submitButtons.forEach(button => {
+    button.addEventListener('click', function() {
+      const form = this.closest('form');
+      if (form && form.checkValidity()) {
+        this.setAttribute('aria-busy', 'true');
+        this.disabled = true;
+        
+        // Reset after 30 seconds as fallback
+        setTimeout(() => {
+          this.setAttribute('aria-busy', 'false');
+          this.disabled = false;
+        }, 30000);
+      }
+    });
+  });
+});
+</script>

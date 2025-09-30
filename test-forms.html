@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Testing - Service Animal Nonprofit</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .test-section {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input, textarea, select {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        button {
+            background: #007bff;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        .success {
+            color: #28a745;
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            padding: 10px;
+            border-radius: 4px;
+            margin-top: 10px;
+        }
+        .error {
+            color: #dc3545;
+            background: #f8d7da;
+            border: 1px solid #f5c6cb;
+            padding: 10px;
+            border-radius: 4px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Form Testing Page</h1>
+    <p>This page is for testing the form processing and email integration functionality.</p>
+
+    <div class="test-section">
+        <h2>Contact Form Test</h2>
+        <form id="test-contact-form" action="https://formspree.io/dog@cmejo.com" method="POST">
+            <div class="form-group">
+                <label for="test-name">Name:</label>
+                <input type="text" id="test-name" name="name" required>
+            </div>
+            <div class="form-group">
+                <label for="test-email">Email:</label>
+                <input type="email" id="test-email" name="email" required>
+            </div>
+            <div class="form-group">
+                <label for="test-subject">Subject:</label>
+                <select id="test-subject" name="subject" required>
+                    <option value="">Select Subject</option>
+                    <option value="Form Test">Form Test</option>
+                    <option value="Email Integration Test">Email Integration Test</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="test-message">Message:</label>
+                <textarea id="test-message" name="message" rows="4" required>This is a test message to verify form processing and email delivery to dog@cmejo.com.</textarea>
+            </div>
+            <input type="hidden" name="_subject" value="Contact Form Test Submission">
+            <input type="hidden" name="_next" value="/contact-success">
+            <button type="submit">Send Test Message</button>
+        </form>
+        <div id="contact-result"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>Application Form Test</h2>
+        <form id="test-application-form" action="https://formspree.io/dog@cmejo.com" method="POST">
+            <div class="form-group">
+                <label for="test-first-name">First Name:</label>
+                <input type="text" id="test-first-name" name="firstName" value="Test" required>
+            </div>
+            <div class="form-group">
+                <label for="test-last-name">Last Name:</label>
+                <input type="text" id="test-last-name" name="lastName" value="User" required>
+            </div>
+            <div class="form-group">
+                <label for="test-app-email">Email:</label>
+                <input type="email" id="test-app-email" name="email" value="test@example.com" required>
+            </div>
+            <div class="form-group">
+                <label for="test-diagnosis">Primary Diagnosis:</label>
+                <select id="test-diagnosis" name="primaryDiagnosis" required>
+                    <option value="">Select Diagnosis</option>
+                    <option value="spinal-cord-injury" selected>Spinal Cord Injury</option>
+                    <option value="cerebral-palsy">Cerebral Palsy</option>
+                    <option value="multiple-sclerosis">Multiple Sclerosis</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="test-housing">Housing Type:</label>
+                <select id="test-housing" name="housingType" required>
+                    <option value="">Select Housing</option>
+                    <option value="apartment" selected>Apartment</option>
+                    <option value="house">House</option>
+                </select>
+            </div>
+            <input type="hidden" name="_subject" value="Application Form Test Submission">
+            <input type="hidden" name="_next" value="/application-success">
+            <button type="submit">Submit Test Application</button>
+        </form>
+        <div id="application-result"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>Test Instructions</h2>
+        <ol>
+            <li><strong>Contact Form Test:</strong> Fill out and submit the contact form above. Check if an email is received at dog@cmejo.com.</li>
+            <li><strong>Application Form Test:</strong> Submit the pre-filled application form. Verify email delivery and form processing.</li>
+            <li><strong>Error Handling Test:</strong> Try submitting forms with invalid data to test validation.</li>
+            <li><strong>Success Pages:</strong> Verify that success pages load correctly after form submission.</li>
+        </ol>
+        
+        <h3>Expected Results:</h3>
+        <ul>
+            <li>Forms should submit successfully without JavaScript errors</li>
+            <li>Emails should be delivered to dog@cmejo.com</li>
+            <li>Users should be redirected to appropriate success pages</li>
+            <li>Form validation should work for required fields</li>
+        </ul>
+    </div>
+
+    <script>
+        // Enhanced form handling with better error reporting
+        document.addEventListener('DOMContentLoaded', function() {
+            const contactForm = document.getElementById('test-contact-form');
+            const applicationForm = document.getElementById('test-application-form');
+
+            function handleFormSubmission(form, resultElementId) {
+                form.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    const resultElement = document.getElementById(resultElementId);
+                    const submitBtn = form.querySelector('button[type="submit"]');
+                    const originalText = submitBtn.textContent;
+                    
+                    // Show loading state
+                    submitBtn.textContent = 'Submitting...';
+                    submitBtn.disabled = true;
+                    
+                    // Clear previous results
+                    resultElement.innerHTML = '';
+                    
+                    fetch(form.action, {
+                        method: 'POST',
+                        body: new FormData(form),
+                        headers: {
+                            'Accept': 'application/json'
+                        }
+                    })
+                    .then(response => {
+                        if (response.ok) {
+                            resultElement.innerHTML = '<div class="success">✓ Form submitted successfully! Check dog@cmejo.com for the email.</div>';
+                            form.reset();
+                        } else {
+                            return response.json().then(data => {
+                                throw new Error(data.errors ? data.errors.map(e => e.message).join(', ') : 'Submission failed');
+                            });
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Form submission error:', error);
+                        resultElement.innerHTML = `<div class="error">✗ Error: ${error.message}</div>`;
+                    })
+                    .finally(() => {
+                        submitBtn.textContent = originalText;
+                        submitBtn.disabled = false;
+                    });
+                });
+            }
+
+            if (contactForm) {
+                handleFormSubmission(contactForm, 'contact-result');
+            }
+            
+            if (applicationForm) {
+                handleFormSubmission(applicationForm, 'application-result');
+            }
+        });
+    </script>
+</body>
+</html>

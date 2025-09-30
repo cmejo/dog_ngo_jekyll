@@ -1,0 +1,161 @@
+# Site settings
+title: Service Animal Placement Nonprofit
+description: "Placing trained hypoallergenic service animals with individuals who have spinal cord injuries and neurological disorders in NYC"
+baseurl: ""
+url: ""
+
+# SEO and metadata settings
+lang: en-US
+timezone: America/New_York
+keywords: "service animals, spinal cord injury, cerebral palsy, multiple sclerosis, hypoallergenic dogs, Spanish Water Dogs, NYC, nonprofit"
+google_analytics: # Add Google Analytics ID when available
+google_verify: # Add Google Search Console verification when available
+
+# Site metadata
+tagline: "Providing life-changing service animals at no cost to clients"
+subtitle: "Specialized training for hypoallergenic service dogs in New York City"
+
+# Author settings
+author:
+  name: Service Animal Placement Nonprofit
+  email: dog@cmejo.com
+
+# Beautiful Jekyll theme settings
+remote_theme: daattali/beautiful-jekyll
+
+# Navigation
+navbar-links:
+  About: "about"
+  Prospective Clients: "prospective-clients"
+  Blog: "blog"
+  Contact: "contact"
+
+# Navigation settings
+navbar-col: "#EAEAEA"
+navbar-text-col: "#404040"
+navbar-border-col: "#DDDDDD"
+navbar-img: # Add logo path when available
+
+# Footer navigation
+footer-links:
+  Privacy Policy: "privacy"
+  Terms of Service: "terms"
+
+# Social network links
+social-network-links:
+  email: "dog@cmejo.com"
+  # Add social media accounts when available:
+  # facebook: username
+  # twitter: username
+  # instagram: username
+  # linkedin: username
+
+# Contact information
+contact:
+  email: "dog@cmejo.com"
+  phone: # Add phone number when available
+  address: # Add address when available
+
+# Site footer
+footer-links-active:
+  rss: true
+  facebook: false
+  email: true
+  twitter: false
+  github: false
+  linkedin: false
+  instagram: false
+
+# Footer settings
+footer-col: "#EAEAEA"
+footer-text-col: "#777777"
+footer-link-col: "#404040"
+
+# Excerpt settings
+excerpt_length: 50
+
+# Markdown settings
+markdown: kramdown
+highlighter: rouge
+permalink: /:year-:month-:day-:title/
+
+# Plugins
+plugins:
+  - jekyll-paginate
+  - jekyll-sitemap
+  - jekyll-feed
+  - jekyll-seo-tag
+
+# SEO settings
+twitter:
+  username: # Add Twitter username when available
+  card: summary_large_image
+
+facebook:
+  app_id: # Add Facebook App ID when available
+  publisher: # Add Facebook page URL when available
+
+# Open Graph settings
+logo: # Add logo path when available
+social:
+  name: Service Animal Placement Nonprofit
+  links:
+    - https://github.com/username # Update with actual social links when available
+
+# Pagination
+paginate: 5
+paginate_path: "/blog/page:num/"
+
+# Build settings
+exclude:
+  - CHANGELOG.md
+  - CNAME
+  - Dockerfile
+  - Gemfile
+  - Gemfile.lock
+  - LICENSE
+  - README.md
+  - Vagrantfile
+
+# Collections
+collections:
+  posts:
+    output: true
+    permalink: /blog/:title/
+
+# Defaults
+defaults:
+  - scope:
+      path: ""
+      type: "posts"
+    values:
+      layout: "post"
+      comments: false
+      social-share: true
+      show-avatar: false
+      show-share: true
+  - scope:
+      path: ""
+      type: "pages"
+    values:
+      layout: "page"
+      show-avatar: false
+      comments: false
+
+# Site appearance
+page-col: "#FFFFFF"
+text-col: "#404040"
+link-col: "#008AFF"
+hover-col: "#0085A1"
+footer-img: # Add footer image when available
+
+# Custom CSS files
+css: 
+  - "/assets/css/mobile-accessibility.css"
+
+# RSS feed settings
+rss-description: "Latest updates and educational content about service animals and our nonprofit mission"
+
+# Site verification (add when available)
+google-site-verification: # Add Google verification code
+bing-site-verification: # Add Bing verification code
